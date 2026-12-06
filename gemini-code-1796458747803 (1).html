@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر الهواتف الذكية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --fg: #0f172a;
+  --mut: #64748b;
+  --line: #e2e8f0;
+  --acc: #0284c7;
+  --acc-hover: #0369a1;
+  --on: #ffffff;
+  --good: #dcfce7;
+  --good-fg: #166534;
+  --warn: #fef3c7;
+  --warn-fg: #92400e;
+  --danger: #ef4444;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --bg: #0b1120;
+    --card: #1e293b;
+    --fg: #f8fafc;
+    --mut: #94a3b8;
+    --line: #334155;
+    --acc: #38bdf8;
+    --acc-hover: #7dd3fc;
+    --on: #0f172a;
+    --good: #064e3b;
+    --good-fg: #a7f3d0;
+    --warn: #78350f;
+    --warn-fg: #fde68a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme=dark] {
+  --bg: #0b1120;
+  --card: #1e293b;
+  --fg: #f8fafc;
+  --mut: #94a3b8;
+  --line: #334155;
+  --acc: #38bdf8;
+  --acc-hover: #7dd3fc;
+  --on: #0f172a;
+  --good: #064e3b;
+  --good-fg: #a7f3d0;
+  --warn: #78350f;
+  --warn-fg: #fde68a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.6 'Tajawal', Tahoma, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 16px;
+  padding-bottom: 60px;
+}
+
+h1 { margin: 0; font-size: 1.8rem; font-weight: 800; }
+h2 { margin: 0 0 12px; font-size: 1.35rem; }
+h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+p { margin: 4px 0; }
+.mut { color: var(--mut); font-size: 0.88rem; }
+
+/* الهيدر */
+.hero {
+  background: linear-gradient(135deg, var(--acc), #0369a1);
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: var(--shadow);
+}
+.hero p { color: rgba(255, 255, 255, 0.9); }
+.hero-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* شريط التنقل */
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 12px 0;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+nav button {
+  flex: 1 0 auto;
+  font: inherit;
+  font-weight: 700;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+nav button:hover { border-color: var(--acc); }
+nav button[aria-selected=true] {
+  background: var(--acc);
+  color: var(--on);
+  border-color: var(--acc);
+}
+
+/* المدخلات والأزرار */
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-width: 0;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--acc); }
+button.primary {
+  background: var(--acc);
+  color: var(--on);
+  border-color: var(--acc);
+  font-weight: 700;
+  cursor: pointer;
+}
+button.primary:hover { background: var(--acc-hover); }
+button.secondary {
+  background: var(--bg);
+  cursor: pointer;
+  font-weight: 600;
+}
+button.secondary:hover { border-color: var(--acc); }
+button.danger {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+  cursor: pointer;
+}
+
+.bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.bar > * { flex: 1 1 160px; }
+
+/* البطاقات والشبكة */
+.list { display: grid; gap: 14px; margin-top: 14px; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+.row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+#items {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+#items > .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--mut);
+  border: 1px solid var(--line);
+}
+.badge.note { background: var(--warn); color: var(--warn-fg); border: none; }
+
+.price-box { margin: 10px 0; }
+.price { font-weight: 800; color: var(--acc); font-size: 1.25rem; }
+.iqd { font-size: 0.9rem; color: var(--good-fg); background: var(--good); padding: 2px 8px; border-radius: 6px; display: inline-block; margin-top: 4px; font-weight: 700; }
+
+/* أيقونة الهاتف */
+.ph-wrap { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.ph {
+  width: 46px; height: 82px;
+  border: 2.5px solid var(--fg);
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--good), var(--bg));
+  position: relative;
+  flex-shrink: 0;
+}
+.ph::before {
+  content: ""; position: absolute; top: 4px; left: 50%;
+  width: 14px; height: 3px; margin-left: -7px;
+  border-radius: 3px; background: var(--fg);
+}
+
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.card-actions .full { grid-column: 1 / -1; }
+
+/* الجدول */
+.wrap { overflow-x: auto; margin-top: 14px; border-radius: 12px; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.92rem; }
+td, th { border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); padding: 10px 12px; text-align: right; }
+th { background: var(--bg); font-weight: 700; width: 28%; }
+.best { background: var(--good); color: var(--good-fg); font-weight: 700; }
+
+/* النوافذ المنبثقة */
+dialog {
+  width: min(94vw, 500px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--fg);
+  padding: 20px;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 14px 0; }
+dt { font-weight: 700; color: var(--mut); }
+dd { margin: 0; font-weight: 500; }
+
+/* الإشعارات Toast */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-weight: 700;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 100;
+  pointer-events: none;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+a { color: var(--acc); text-decoration: none; font-weight: 700; }
+a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="hero">
+    <div>
+      <h1 id="storeTitle" style="cursor:pointer" title="انقر 5 مرات لإعدادات المالك">متجر الهواتف الذكية</h1>
+      <p>تصفّح أحدث الهواتف، قارن المواصفات، واحسب السعر بالدينار وجهّز طلبك مباشرة.</p>
+      <p style="font-size:0.82rem; opacity:0.85; margin-top:6px;">آخر تحديث للقائمة: 5 كانون الأول 2026</p>
+    </div>
+    <div class="hero-actions">
+      <button id="theme" type="button" class="icon-btn">🌓 المظهر</button>
+    </div>
+  </header>
+
+  <nav role="tablist">
+    <button data-t="p" aria-selected="true">📱 المنتجات والأسعار</button>
+    <button data-t="c">⚖️ المقارنة</button>
+    <button data-t="k">🛒 السلة <span id="cn"></span></button>
+    <button data-t="s">🛠️ الأقساط والصيانة</button>
+    <button data-t="n">📰 أخبار التقنية</button>
+    <button data-t="o">📍 تواصل معنا</button>
+  </nav>
+
+  <!-- تبويب المنتجات -->
+  <section id="p">
+    <div class="card" style="margin-bottom:14px;">
+      <div class="bar">
+        <input id="q" placeholder="🔍 ابحث باسم الهاتف أو الإكسسوار..." aria-label="بحث">
+        <select id="cat" aria-label="القسم">
+          <option value="">كل الأقسام</option>
+          <option value="هواتف">هواتف ذكية</option>
+          <option value="إكسسوارات">إكسسوارات</option>
+        </select>
+        <select id="br" aria-label="الشركة">
+          <option value="">كل الشركات</option>
+          <option>Apple</option>
+          <option>Samsung</option>
+          <option>Google</option>
+          <option>Xiaomi</option>
+        </select>
+        <input id="rate" type="number" min="0" inputmode="decimal" placeholder="💱 سعر صرف 100$ (مثال: 150000)" aria-label="سعر صرف 100 دولار">
+      </div>
+      
+      <div class="bar" style="margin-top:10px;">
+        <select id="sort" aria-label="الترتيب">
+          <option value="">الترتيب الافتراضي</option>
+          <option value="1">السعر: من الأرخص للأغلى</option>
+          <option value="-1">السعر: من الأغلى للأرخص</option>
+        </select>
+        <input id="max" type="number" min="0" inputmode="numeric" placeholder="أعلى ميزانية ($)" aria-label="أعلى سعر">
+        <select id="fav" aria-label="المفضلة">
+          <option value="">عرض: الكل</option>
+          <option value="1">★ المفضلة فقط</option>
+        </select>
+      </div>
+      <p class="mut" style="margin-top:10px;">💡 ملاحظة: أدخل سعر صرف الـ 100 دولار (مثلاً 150000) ليتم تحويل كافة الأسعار تلقائياً إلى الدينار العراقي وحفظه في جهازك.</p>
+    </div>
+
+    <details class="card" style="margin-bottom:14px;">
+      <summary style="cursor:pointer; font-weight:700; color:var(--acc);">✨ مساعد الاختيار الذكي (اقترح لي هاتفاً يناسب ميزانيتي)</summary>
+      <div class="bar" style="margin-top:12px;">
+        <input id="bud" type="number" min="0" inputmode="numeric" placeholder="ميزانيتك القصوى بالدولار ($)" aria-label="الميزانية">
+        <select id="pri" aria-label="الأولوية">
+          <option value="price">أفضل سعر اقتصادي</option>
+          <option value="size">أكبر حجم شاشة</option>
+          <option value="w">أخف وزن في اليد</option>
+          <option value="bat">أكبر سعة بطارية (mAh)</option>
+        </select>
+      </div>
+      <div class="list" id="rec" aria-live="polite"></div>
+    </details>
+
+    <div class="list" id="items"></div>
+  </section>
+
+  <!-- تبويب المقارنة -->
+  <section id="c" hidden>
+    <div class="card">
+      <h2>مقارنة المواصفات جنباً إلى جنب</h2>
+      <div class="bar">
+        <select dir="ltr" id="a" aria-label="الجهاز الأول"></select>
+        <select dir="ltr" id="b" aria-label="الجهاز الثاني"></select>
+      </div>
+      <div class="wrap"><table id="t"></table></div>
+      <p class="mut" style="margin-top:10px;">* اللون الأخضر يشير إلى التفوق الرقمي في ذلك البند.</p>
+    </div>
+  </section>
+
+  <!-- تبويب السلة -->
+  <section id="k" hidden>
+    <div class="row">
+      <h2>سلة المشتريات</h2>
+      <button type="button" id="clearCart" class="danger" hidden>إفراغ السلة</button>
+    </div>
+    <div class="list" id="cart"></div>
+    
+    <div class="card" id="checkoutBox" style="margin-top:16px;" hidden>
+      <h3>إتمام الطلب وإرساله</h3>
+      <p class="mut">املأ بياناتك وسيتم تجهيز رسالة منظمة لإرسالها عبر واتساب أو نسخها.</p>
+      <div class="bar" style="margin-top:10px;">
+        <input id="name" placeholder="الاسم الكامل" aria-label="الاسم">
+        <input id="phone" type="tel" placeholder="رقم الهاتف (07XXXXXXXXX)" aria-label="رقم الهاتف">
+      </div>
+      <div class="bar" style="margin-top:10px;">
+        <input id="addr" placeholder="المحافظة / المنطقة / أقرب نقطة دالة" aria-label="العنوان">
+        <input id="orderNote" placeholder="ملاحظات إضافية (اللون، السعة، وقت التوصيل...)" aria-label="ملاحظات">
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" id="send" class="primary" style="width:100%; padding:12px;">تجهيز رسالة الطلب الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- تبويب الخدمات -->
+  <section id="s" hidden>
+    <div class="list">
+      <div class="card">
+        <h3>💳 حاسبة الأقساط الشهرية</h3>
+        <p class="mut">احسب القسط الشهري التقريبي لأي جهاز.</p>
+        <div class="bar" style="margin-top:10px;">
+          <input id="ip" type="number" min="0" placeholder="سعر الجهاز الكلي ($)" aria-label="سعر الجهاز">
+          <input id="id" type="number" min="0" placeholder="المقدمة / الدفعة الأولى ($)" aria-label="الدفعة الأولى">
+          <input id="im" type="number" min="1" max="36" placeholder="عدد الأشهر (مثال: 6 أو 12)" aria-label="عدد الأشهر">
+        </div>
+        <div id="io" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>🔧 حجز موعد صيانة</h3>
+        <p class="mut">أرسل تفاصيل العطل وسنرد عليك بالتكلفة التقديرية ووقت الإنجاز.</p>
+        <div class="bar" style="margin-top:10px;">
+          <input id="dev" placeholder="نوع وموديل الجهاز (مثال: iPhone 16)" aria-label="نوع الجهاز">
+          <select id="fault" aria-label="العطل">
+            <option>كسر شاشة / تاتش</option>
+            <option>استبدال بطارية</option>
+            <option>مشكلة في منفذ الشحن</option>
+            <option>صيانة برمجية / سوفتوير</option>
+            <option>أخرى (سأوضح في الرسالة)</option>
+          </select>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" id="fix" class="primary">تجهيز طلب الصيانة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- تبويب الأخبار -->
+  <section id="n" hidden>
+    <h2>أحدث أخبار الهواتف والتسريبات</h2>
+    <div class="list" id="news"></div>
+  </section>
+
+  <!-- تبويب التواصل -->
+  <section id="o" hidden>
+    <h2>معلومات التواصل وموقع المتجر</h2>
+    <div class="list" id="contact"></div>
+  </section>
+
+  <!-- صندوق الرسالة الجاهزة -->
+  <div class="card" id="out" style="margin-top:16px; border:2px solid var(--acc);" hidden>
+    <h3>✅ الرسالة جاهزة للإرسال</h3>
+    <textarea id="msg" rows="7" readonly style="width:100%; margin:10px 0; background:var(--bg);"></textarea>
+    <div class="bar">
+      <a id="wa" target="_blank" rel="noopener" style="text-align:center; background:#25D366; color:#fff; padding:10px; border-radius:10px; text-decoration:none;">📲 إرسال مباشر عبر واتساب</a>
+      <button type="button" id="copy" class="secondary">📋 نسخ نص الرسالة</button>
+    </div>
+    <p class="mut" id="st" style="margin-top:6px;"></p>
+  </div>
+</main>
+
+<!-- نافذة تفاصيل الجهاز -->
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="row">
+    <h3 id="dt" dir="auto" style="font-size:1.3rem;"></h3>
+    <button type="button" id="dx" class="secondary" style="padding:4px 10px;">✕</button>
+  </div>
+  <div id="db"></div>
+  <div class="bar" style="margin-top:14px;">
+    <button type="button" id="dAdd" class="primary">🛒 أضف للسلة</button>
+    <button type="button" id="dc" class="secondary">⚖️ قارن الجهاز</button>
+    <button type="button" id="dInst" class="secondary">💳 احسب أقساطه</button>
+  </div>
+</dialog>
+
+<!-- نافذة إعدادات المالك السريعة -->
+<dialog id="adminDlg">
+  <div class="row">
+    <h3>⚙️ إعدادات المتجر السريعة</h3>
+    <button type="button" onclick="$('adminDlg').close()" class="secondary" style="padding:4px 10px;">✕</button>
+  </div>
+  <p class="mut">يتم حفظ هذه البيانات محلياً في متصفحك لتجربة المتجر فوراً.</p>
+  <div class="list">
+    <input id="admWa" placeholder="رقم الواتساب الدولي (مثال: 9647700000000)">
+    <input id="admAddr" placeholder="عنوان المحل (مثال: بغداد - الكرادة)">
+    <input id="admHours" placeholder="أوقات العمل (مثال: يومياً من 10 صباحاً إلى 10 مساءً)">
+    <button type="button" id="admSave" class="primary">حفظ الإعدادات</button>
+  </div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+function toast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+// إعدادات المتجر القابلة للتعديل
+let shopConfig = load("shopConfig", {
+  whatsapp: "9647700000000", // ضع رقمك الحقيقي هنا
+  address: "بغداد - شارع الربيعي / المنصور",
+  hours: "يومياً من 10:00 صباحاً حتى 10:00 مساءً"
+});
+
+let favs = load("favs", []);
+let cart = load("cart", {});
+const AA = "https://www.androidauthority.com/";
+
+const phones = [
+  {"n": "iPhone 16", "b": "Apple", "price": 799, "size": 6.1, "w": 170, "chip": "Apple A18", "ram": "8GB", "st": "128 / 256GB", "cam": "48 + 12", "front": 12, "bat": "حتى 22 ساعة فيديو", "chg": "سلكي + MagSafe", "cur": "$", "note": "السعر يتطلب تفعيلاً في أمريكا"},
+  {"n": "iPhone 17e", "b": "Apple", "price": 699, "size": 6.1, "w": null, "chip": "Apple A19", "ram": "8GB", "st": "256 / 512GB", "cam": "48MP", "front": 12, "bat": "—", "chg": "USB-C", "cur": "$", "note": ""},
+  {"n": "iPhone 17", "b": "Apple", "price": 899, "size": 6.3, "w": null, "chip": "Apple A19", "ram": "8GB", "st": "256 / 512GB", "cam": "48 + 48", "front": 24, "bat": "—", "chg": "سلكي + لاسلكي", "cur": "$", "note": ""},
+  {"n": "iPhone Air", "b": "Apple", "price": 1099, "size": 6.6, "w": 145, "chip": "Apple A19", "ram": "8GB", "st": "من 256GB حتى 1TB", "cam": "48MP", "front": 24, "bat": "—", "chg": "لاسلكي 25W", "cur": "$", "note": "تصميم فائق النحافة"},
+  {"n": "iPhone 18 Pro", "b": "Apple", "price": 1199, "size": 6.3, "w": 211, "chip": "Apple A20 Pro", "ram": "12GB", "st": "من 256GB حتى 2TB", "cam": "48 + 48 + 48 (تقريب 4x)", "front": 18, "bat": "حتى 36 ساعة فيديو", "chg": "سلكي 60W+، لاسلكي 25W", "cur": "$", "note": ""},
+  {"n": "iPhone 18 Pro Max", "b": "Apple", "price": 1299, "size": 6.9, "w": 249, "chip": "Apple A20 Pro", "ram": "12GB", "st": "من 256GB حتى 2TB", "cam": "48 + 48 + 48 (تقريب 4x)", "front": 18, "bat": "حتى 45 ساعة فيديو", "chg": "سلكي 60W+، لاسلكي 25W", "cur": "$", "note": ""},
+  {"n": "iPhone Duo", "b": "Apple", "price": 1999, "size": 7.6, "w": null, "chip": "Apple A20 Pro", "ram": "16GB", "st": "من 256GB حتى 2TB", "cam": "48 + 48", "front": 18, "bat": "—", "chg": "لاسلكي 25W", "cur": "$", "note": "قابل للطي: 5.4 خارجية و7.6 داخلية"},
+  {"n": "Galaxy A37", "b": "Samsung", "price": 449, "size": 6.7, "w": null, "chip": "Exynos 1580", "ram": "8GB", "st": "128 / 256GB", "cam": "50 + 8 + 5", "front": 12, "bat": "5000 mAh", "chg": "سلكي 45W", "cur": "$", "note": "سعر تقديري"},
+  {"n": "Galaxy A57", "b": "Samsung", "price": 549, "size": 6.7, "w": 179, "chip": "Exynos 1680", "ram": "8 / 12GB", "st": "128 / 256GB", "cam": "50 + 12 + 5", "front": 32, "bat": "5000 mAh", "chg": "سلكي 45W", "cur": "$", "note": "سعر تقديري"},
+  {"n": "Galaxy S26", "b": "Samsung", "price": 899.99, "size": 6.3, "w": 167, "chip": "Snapdragon 8 Elite Gen 5", "ram": "12GB", "st": "256 / 512GB", "cam": "50 + 12 + 10 (3x)", "front": 12, "bat": "4300 mAh", "chg": "سلكي 25W، لاسلكي 15W", "cur": "$", "note": ""},
+  {"n": "Galaxy S26+", "b": "Samsung", "price": 1099.99, "size": 6.7, "w": 190, "chip": "Snapdragon 8 Elite Gen 5", "ram": "12GB", "st": "256 / 512GB", "cam": "50 + 12 + 10 (3x)", "front": 12, "bat": "4900 mAh", "chg": "سلكي 45W، لاسلكي 20W", "cur": "$", "note": ""},
+  {"n": "Galaxy S26 Ultra", "b": "Samsung", "price": 1299.99, "size": 6.9, "w": 214, "chip": "Snapdragon 8 Elite Gen 5", "ram": "12 / 16GB", "st": "من 256GB حتى 1TB", "cam": "200 + 50 + 10 (3x) + 50 (5x)", "front": 12, "bat": "5000 mAh", "chg": "سلكي 60W، لاسلكي 25W", "cur": "$", "note": "الأكثر مبيعاً"},
+  {"n": "Galaxy Z Flip 8", "b": "Samsung", "price": 1199, "size": 6.9, "w": 180, "chip": "Snapdragon 8 Elite Gen 5", "ram": "12GB", "st": "256 / 512GB", "cam": "50 + 12", "front": 10, "bat": "4300 mAh", "chg": "سلكي ولاسلكي", "cur": "$", "note": ""},
+  {"n": "Galaxy Z Fold 8", "b": "Samsung", "price": 1899, "size": 7.6, "w": 201, "chip": "Snapdragon 8 Elite Gen 5", "ram": "12 / 16GB", "st": "من 256GB حتى 1TB", "cam": "50 + 50", "front": 10, "bat": "4800 mAh", "chg": "سلكي 45W، لاسلكي 20W", "cur": "$", "note": ""},
+  {"n": "Galaxy Z Fold 8 Ultra", "b": "Samsung", "price": 2099, "size": 8.0, "w": 215, "chip": "Snapdragon 8 Elite Gen 5", "ram": "12 / 16GB", "st": "من 256GB حتى 1TB", "cam": "200 + 50 + 10 (3x)", "front": 10, "bat": "5000 mAh", "chg": "سلكي 45W، لاسلكي 20W", "cur": "$", "note": ""},
+  {"n": "Pixel 11", "b": "Google", "price": 899, "size": 6.3, "w": 195, "chip": "Google Tensor G6", "ram": "12GB", "st": "256 / 512GB", "cam": "48 + 13 + 10.8", "front": 10.5, "bat": "4985 mAh", "chg": "سلكي 30W", "cur": "$", "note": ""},
+  {"n": "Pixel 11 Pro", "b": "Google", "price": 1099, "size": 6.3, "w": 204, "chip": "Google Tensor G6", "ram": "12 / 16GB", "st": "من 256GB حتى 1TB", "cam": "50 + 48 + 48 (5x)", "front": 42, "bat": "4850 mAh", "chg": "سلكي 30W", "cur": "$", "note": ""},
+  {"n": "Pixel 11 Pro XL", "b": "Google", "price": 1299, "size": 6.8, "w": 226, "chip": "Google Tensor G6", "ram": "12 / 16GB", "st": "من 256GB حتى 1TB", "cam": "50 + 48 + 48 (5x)", "front": 42, "bat": "5115 mAh", "chg": "سلكي 45W", "cur": "$", "note": ""},
+  {"n": "Pixel 11 Pro Fold", "b": "Google", "price": 1899, "size": 8.0, "w": null, "chip": "Google Tensor G6", "ram": "16GB", "st": "من 256GB حتى 1TB", "cam": "48 + 10.5 + 10.8", "front": 10, "bat": "—", "chg": "سلكي 30W", "cur": "$", "note": ""},
+  {"n": "Xiaomi 17T", "b": "Xiaomi", "price": 749, "size": 6.59, "w": null, "chip": "Dimensity 8500 Ultra", "ram": "12GB", "st": "256 / 512GB", "cam": "50 + 50 + 12", "front": 32, "bat": "6500 mAh", "chg": "سلكي 67W", "cur": "€", "note": "سعر البداية العالمي باليورو"},
+  {"n": "Xiaomi 17T Pro", "b": "Xiaomi", "price": 899, "size": 6.83, "w": null, "chip": "Dimensity 9500", "ram": "12 / 16GB", "st": "512GB / 1TB", "cam": "50 + 50 (5x) + 12", "front": 32, "bat": "7000 mAh", "chg": "سلكي 100W، لاسلكي 50W", "cur": "€", "note": "سعر البداية العالمي باليورو"}
+];
+
+const acc = [
+  ["شاحن سريع 45W أصلي USB-C", 25, "Apple / Samsung"],
+  ["كفر حماية شفاف مقاوم للصدمات", 10, "جميع الموديلات"],
+  ["لاصق شاشة زجاجي 9H مع تركيب", 8, "جميع الموديلات"],
+  ["سماعة بلوتوث لاسلكية ANC", 35, "إكسسوارات"],
+  ["باور بانك 10000mAh شحن سريع", 28, "إكسسوارات"]
+];
+
+// استرجاع سعر الصرف وبيانات الزبون المحفوظة
+$("rate").value = load("rate", "");
+$("name").value = load("cust_name", "");
+$("phone").value = load("cust_phone", "");
+$("addr").value = load("cust_addr", "");
+
+function formatIQD(usd, rate100) {
+  if (!rate100 || rate100 <= 0) return "";
+  const iqd = Math.round((usd * rate100) / 100 / 250) * 250; // تقريب لأقرب 250 دينار
+  return `<div class="iqd">≈ ${iqd.toLocaleString("en")} د.ع</div>`;
+}
+
+function items() {
+  const q = $("q").value.trim().toLowerCase();
+  const c = $("cat").value;
+  const r = +$("rate").value;
+  save("rate", $("rate").value);
+
+  const all = [
+    ...phones.map(p => ({
+      n: p.n, v: p.price, u: p.cur, b: p.b, c: "هواتف",
+      st: p.st, note: p.note, chip: p.chip
+    })),
+    ...acc.map(a => ({
+      n: a[0], v: a[1], u: "$", b: "", c: "إكسسوارات",
+      st: a[2], note: "متوفر في المتجر", chip: ""
+    }))
+  ];
+
+  let f = all.filter(i =>
+    (!+$("max").value || i.v <= +$("max").value) &&
+    (!$("fav").value || favs.includes(i.n)) &&
+    (!c || i.c === c) &&
+    (!$("br").value || i.b === $("br").value) &&
+    (i.n.toLowerCase().includes(q) || i.b.toLowerCase().includes(q))
+  );
+
+  if ($("sort").value) f.sort((x, y) => (x.v - y.v) * +$("sort").value);
+
+  $("items").innerHTML = f.map(i => `
+    <div class="card">
+      <div>
+        <div class="ph-wrap">
+          <div>
+            <span class="badge">${i.b || i.c}</span>
+            ${i.note ? `<span class="badge note">${i.note}</span>` : ""}
+            <h3 style="margin-top:6px;"><bdi>${i.n}</bdi></h3>
+            <p class="mut" style="margin-top:4px;">${i.c === "هواتف" ? `السعة: <bdi dir="ltr">${i.st}</bdi>` : i.st}</p>
+            ${i.chip && i.chip !== "—" ? `<p class="mut" style="font-size:0.8rem;">المعالج: <bdi dir="ltr">${i.chip}</bdi></p>` : ""}
+          </div>
+          ${i.c === "هواتف" ? '<div class="ph" aria-hidden="true"></div>' : ""}
+        </div>
+        <div class="price-box">
+          <div class="price"><bdi>${i.u}${i.v}</bdi></div>
+          ${i.u === "$" ? formatIQD(i.v, r) : ""}
+        </div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="primary full" data-add="${i.n}">🛒 أضف للسلة</button>
+        ${i.c === "هواتف" ? `<button type="button" class="secondary" data-info="${i.n}">📋 المواصفات</button>` : `<span></span>`}
+        <button type="button" class="secondary" data-fav="${i.n}">${favs.includes(i.n) ? "★ مفضلة" : "☆ تفضيل"}</button>
+      </div>
+    </div>
+  `).join("") || `<div class="card" style="grid-column:1/-1; text-align:center;"><p>لا توجد منتجات مطابقة لبحثك. جرّب مسح الفلاتر.</p></div>`;
+}
+
+// الأخبار
+const news = [
+  ["9 كانون الأول 2026", "Motorola Signature 27", "يصل إلى الأسواق بمعالج Snapdragon 8 Elite Extreme Gen 6 وشاشة 6.78 إنش بتردد عالٍ.", "https://www.gizmochina.com/2026/12/04/top-5-upcoming-smartphone-launches-in-december-2026/"],
+  ["10 كانون الأول 2026", "Huawei Pura X Max", "الإطلاق العالمي الرسمي للهاتف بعد نجاحه الكبير في السوق الصيني.", "https://true-tech.net/list-of-smartphones-launching-in-december-2026/"],
+  ["كانون الأول 2026", "iQOO 16", "تسريبات تؤكد قدومه بمعالج Snapdragon 8 Elite Extreme Gen 6 وبطارية عملاقة.", "https://www.gadgetbridge.com/upcoming-phones-in-december-2026/"],
+  ["9 أيلول 2026", "سلسلة iPhone 18 Pro", "كاميرا رئيسية بفتحة عدسة متغيرة ميكانيكياً ومعالج A20 Pro بدقة تصنيع 2 نانومتر.", AA + "apple-iphone-18-pro-max-2-3709365/"],
+  ["25 شباط 2026", "سلسلة Galaxy S26", "شاشة خصوصية مدمجة حصرية لنسخة Ultra وشحن سلكي فائق السرعة بقدرة 60W.", AA + "samsung-galaxy-s26-3642775/"]
+];
+$("news").innerHTML = news.map(n => `
+  <article class="card">
+    <span class="badge">${n[0]}</span>
+    <h3 style="margin-top:8px;"><bdi>${n[1]}</bdi></h3>
+    <p style="margin:8px 0;">${n[2]}</p>
+    <a href="${n[3]}" target="_blank" rel="noopener">اقرأ المصدر الكامل ←</a>
+  </article>
+`).join("");
+
+// المقارنة
+const rows = [
+  ["السعر الرسمي", "price", -1],
+  ["الشركة المصنعة", "b", 0],
+  ["حجم الشاشة (إنش)", "size", 1],
+  ["الوزن (غرام)", "w", -1],
+  ["المعالج", "chip", 0],
+  ["الذاكرة العشوائية (RAM)", "ram", 0],
+  ["سعة التخزين", "st", 0],
+  ["الكاميرات الخلفية", "cam", 0],
+  ["الكاميرا الأمامية (MP)", "front", 1],
+  ["البطارية", "bat", 0],
+  ["سرعة الشحن", "chg", 0]
+];
+
+function cmp() {
+  const x = phones[$("a").value], y = phones[$("b").value];
+  $("t").innerHTML = `<tr><th>المواصفات</th><th><bdi>${x.n}</bdi></th><th><bdi>${y.n}</bdi></th></tr>` +
+    rows.map(([l, k, d]) => {
+      const cell = v => {
+        const isBest = d && x[k] != null && y[k] != null && x[k] !== y[k] && v === (d > 0 ? Math.max : Math.min)(x[k], y[k]);
+        const val = k === "price" ? `<bdi>${(v === x.price ? x : y).cur}${v}</bdi>` : (v == null ? "—" : `<bdi>${v}</bdi>`);
+        return `<td class="${isBest ? "best" : ""}">${val}</td>`;
+      };
+      return `<tr><th>${l}</th>${cell(x[k])}${cell(y[k])}</tr>`;
+    }).join("");
+}
+
+for (const s of ["a", "b"]) {
+  $(s).innerHTML = phones.map((p, i) => `<option value="${i}">${p.n} (${p.cur}${p.price})</option>`).join("");
+  $(s).onchange = cmp;
+}
+$("a").value = 5; // iPhone 18 Pro Max
+$("b").value = 11; // Galaxy S26 Ultra
+
+// التنقل بين التبويبات
+function tab(t) {
+  $("out").hidden = true;
+  for (const k of "pcknso") $(k).hidden = k !== t;
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t));
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => tab(b.dataset.t));
+
+// السلة
+const info = n => {
+  const p = phones.find(x => x.n === n);
+  return p ? [p.price, p.cur] : [acc.find(a => a[0] === n)?.[1], "$"];
+};
+
+function totals() {
+  const t = {};
+  for (const [n, q] of Object.entries(cart)) {
+    const [v, u] = info(n);
+    t[u] = (t[u] || 0) + v * q;
+  }
+  return Object.entries(t).map(([u, v]) => u + (Math.round(v * 100) / 100)).join(" + ");
+}
+
+function drawCart() {
+  for (const n in cart) if (info(n)[0] == null) delete cart[n];
+  const e = Object.entries(cart);
+  const count = e.reduce((a, [, q]) => a + q, 0);
+  $("cn").textContent = count ? `(${count})` : "";
+  $("clearCart").hidden = !e.length;
+  $("checkoutBox").hidden = !e.length;
+
+  const r = +$("rate").value;
+  let totalUSD = 0;
+
+  $("cart").innerHTML = e.length ? e.map(([n, q]) => {
+    const [price, cur] = info(n);
+    if (cur === "$") totalUSD += price * q;
+    return `
+      <div class="card row">
+        <div>
+          <h3><bdi>${n}</bdi></h3>
+          <p class="mut"><bdi>${cur}${price}</bdi> للقطعة</p>
+        </div>
+        <div class="row" style="gap:8px;">
+          <button type="button" class="secondary" data-q="-1" data-n="${n}" aria-label="إنقاص">−</button>
+          <b style="min-width:24px; text-align:center;">${q}</b>
+          <button type="button" class="secondary" data-q="1" data-n="${n}" aria-label="زيادة">+</button>
+        </div>
+      </div>
+    `;
+  }).join("") + `
+    <div class="card" style="background:var(--bg); border:2px solid var(--acc);">
+      <div class="row">
+        <h3>المجموع الكلي:</h3>
+        <div style="text-align:left;">
+          <div class="price"><bdi>${totals()}</bdi></div>
+          ${totalUSD > 0 ? formatIQD(totalUSD, r) : ""}
+        </div>
+      </div>
+    </div>
+  ` : `<div class="card" style="text-align:center; padding:30px;"><p>السلة فارغة حالياً.</p><button type="button" class="primary" onclick="tab('p')" style="margin-top:10px;">تصفح المنتجات</button></div>`;
+  
+  save("cart", cart);
+}
+
+$("clearCart").onclick = () => {
+  cart = {};
+  drawCart();
+  $("out").hidden = true;
+  toast("تم إفراغ السلة");
+};
+
+function message(t) {
+  $("msg").value = t;
+  $("out").hidden = false;
+  $("st").textContent = "";
+  const waNum = shopConfig.whatsapp.replace(/\D/g, "");
+  $("wa").href = "https://wa.me/" + waNum + "?text=" + encodeURIComponent(t);
+  $("out").scrollIntoView({ behavior: "smooth" });
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+
+  if (d.add) {
+    cart[d.add] = (cart[d.add] || 0) + 1;
+    drawCart();
+    toast(`تمت إضافة "${d.add}" إلى السلة`);
+  }
+  if (d.fav) {
+    const added = !favs.includes(d.fav);
+    favs = added ? [...favs, d.fav] : favs.filter(x => x !== d.fav);
+    save("favs", favs);
+    items();
+    toast(added ? "أضيف إلى المفضلة ★" : "أزيل من المفضلة");
+  }
+  if (d.q) {
+    cart[d.n] += +d.q;
+    if (cart[d.n] < 1) delete cart[d.n];
+    $("out").hidden = true;
+    drawCart();
+  }
+});
+
+$("send").onclick = () => {
+  const e = Object.entries(cart);
+  if (!e.length) return;
+  const name = $("name").value.trim();
+  const phone = $("phone").value.trim();
+  const addr = $("addr").value.trim();
+  const note = $("orderNote").value.trim();
+
+  if (!name || !phone) {
+    toast("⚠️ يرجى كتابة الاسم ورقم الهاتف لإتمام الطلب");
+    return;
+  }
+
+  save("cust_name", name);
+  save("cust_phone", phone);
+  save("cust_addr", addr);
+
+  const r = +$("rate").value;
+  let iqdLine = "";
+  if (r > 0) {
+    let usdSum = 0;
+    for (const [n, q] of e) { const [v, u] = info(n); if (u === "$") usdSum += v * q; }
+    if (usdSum > 0) iqdLine = `\nالمعادل بالدينار: ${Math.round((usdSum * r) / 100 / 250) * 250} د.ع (بسعر صرف ${r})`;
+  }
+
+  const text = `🛍️ *طلب جديد من الموقع*\n` +
+    `--------------------------\n` +
+    e.map(([n, q]) => `• ${n} (العدد: ${q})`).join("\n") +
+    `\n--------------------------\n` +
+    `💰 *المجموع:* ${totals()}${iqdLine}\n` +
+    `👤 *الاسم:* ${name}\n` +
+    `📞 *الهاتف:* ${phone}\n` +
+    `📍 *العنوان:* ${addr || "غير محدد"}` +
+    (note ? `\n📝 *ملاحظات:* ${note}` : "");
+
+  message(text);
+};
+
+$("fix").onclick = () => {
+  const dev = $("dev").value.trim();
+  if (!dev) { toast("⚠️ اكتب نوع الجهاز أولاً"); return; }
+  message(`🔧 *طلب حجز صيانة*\n--------------------------\n📱 *الجهاز:* ${dev}\n⚠️ *نوع العطل:* ${$("fault").value}\nيرجى تزويدي بالتكلفة التقديرية ووقت الإنجاز.`);
+};
+
+$("copy").onclick = () => {
+  navigator.clipboard?.writeText($("msg").value).then(() => {
+    $("st").textContent = "✅ تم نسخ الرسالة للحافظة!";
+    toast("تم نسخ الرسالة");
+  });
+};
+
+// حاسبة الأقساط
+function calcInstallment() {
+  const p = +$("ip").value, d = +$("id").value, m = Math.floor(+$("im").value);
+  if (p > 0 && m > 0 && d < p) {
+    const rem = p - d;
+    const monthly = (rem / m).toFixed(2);
+    const r = +$("rate").value;
+    $("io").innerHTML = `
+      <div class="card" style="background:var(--good); color:var(--good-fg); border:none;">
+        <div>المبلغ المتبقي للتقسيط: <b>$${rem}</b></div>
+        <div style="font-size:1.25rem; font-weight:800; margin-top:4px;">القسط الشهري: $${monthly} لمدة ${m} أشهر</div>
+        ${r > 0 ? `<div style="font-size:0.95rem; margin-top:2px;">≈ ${(Math.round((monthly * r) / 100 / 250) * 250).toLocaleString("en")} د.ع شهرياً</div>` : ""}
+      </div>
+    `;
+  } else {
+    $("io").innerHTML = "";
+  }
+}
+["ip", "id", "im"].forEach(i => $(i).oninput = calcInstallment);
+
+// المظهر الليلي/النهاري
+const setT = t => { if (t) document.documentElement.dataset.theme = t; };
+setT(load("theme", null));
+$("theme").onclick = () => {
+  const c = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+  const n = c === "dark" ? "light" : "dark";
+  setT(n);
+  save("theme", n);
+  toast(n === "dark" ? "تم تفعيل الوضع الليلي 🌙" : "تم تفعيل الوضع النهاري ☀️");
+};
+
+// مساعد الاختيار
+function recommend() {
+  const m = +$("bud").value, k = $("pri").value;
+  if (!(m > 0)) {
+    $("rec").innerHTML = `<p class="mut">أدخل ميزانيتك أعلاه لعرض أفضل الخيارات المتاحة.</p>`;
+    return;
+  }
+  const val = p => k === "bat" ? (/mAh/.test(p.bat) ? parseInt(p.bat) : null) : p[k];
+  const dir = k === "price" || k === "w" ? 1 : -1;
+  const unit = { price: "", size: " إنش", w: " غرام", bat: " mAh" }[k];
+
+  const r = phones
+    .filter(p => p.cur === "$" && p.price <= m && val(p) != null)
+    .sort((x, y) => (val(x) - val(y)) * dir || x.price - y.price)
+    .slice(0, 3);
+
+  $("rec").innerHTML = r.map(p => `
+    <div class="card row" style="padding:12px;">
+      <div>
+        <h3><bdi>${p.n}</bdi></h3>
+        <p class="mut"><bdi>$${p.price}</bdi>${unit ? " • " + val(p) + unit : ""}</p>
+      </div>
+      <button type="button" class="secondary" data-info="${p.n}">التفاصيل</button>
+    </div>
+  `).join("") || `<p class="mut">لا يوجد هاتف ضمن هذه الميزانية، جرّب رفع المبلغ قليلاً.</p>`;
+}
+$("bud").oninput = $("pri").onchange = recommend;
+
+// بيانات التواصل
+function drawContact() {
+  $("contact").innerHTML = [
+    ["📞 الهاتف وواتساب", shopConfig.whatsapp ? `<a href="https://wa.me/${shopConfig.whatsapp.replace(/\D/g,'')}" target="_blank" dir="ltr">+${shopConfig.whatsapp.replace(/\D/g,'')}</a>` : "سيضاف قريباً"],
+    ["📍 عنوان المتجر", shopConfig.address || "سيضاف قريباً"],
+    ["🕒 أوقات الدوام", shopConfig.hours || "سيضاف قريباً"]
+  ].map(([k, v]) => `<div class="card"><h3>${k}</h3><p style="margin-top:6px; font-size:1.05rem;">${v}</p></div>`).join("");
+}
+
+// نافذة التفاصيل
+let shown = 0;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-info]");
+  if (!b) return;
+  shown = phones.findIndex(p => p.n === b.dataset.info);
+  const p = phones[shown];
+  $("dt").textContent = p.n;
+  $("db").innerHTML = "<dl>" + rows.map(([l, k]) =>
+    `<dt>${l}</dt><dd dir="auto">${p[k] == null ? "—" : k === "price" ? p.cur + p.price : p[k]}</dd>`
+  ).join("") + "</dl>" + (p.note ? `<p class="badge note">${p.note}</p>` : "");
+  $("dlg").showModal();
+});
+
+$("dx").onclick = () => $("dlg").close();
+$("dAdd").onclick = () => {
+  const name = phones[shown].n;
+  cart[name] = (cart[name] || 0) + 1;
+  drawCart();
+  $("dlg").close();
+  toast(`تمت إضافة "${name}" إلى السلة`);
+};
+$("dc").onclick = () => {
+  $("dlg").close();
+  $("a").value = shown;
+  if (+$("b").value === shown) $("b").value = shown ? 0 : 1;
+  cmp();
+  tab("c");
+};
+$("dInst").onclick = () => {
+  $("dlg").close();
+  $("ip").value = phones[shown].price;
+  $("im").value = 6;
+  calcInstallment();
+  tab("s");
+};
+
+// لوحة إعدادات المالك المخفية (5 نقرات على العنوان)
+let clicks = 0, clickTimer;
+$("storeTitle").onclick = () => {
+  clicks++;
+  clearTimeout(clickTimer);
+  clickTimer = setTimeout(() => clicks = 0, 1500);
+  if (clicks >= 5) {
+    clicks = 0;
+    $("admWa").value = shopConfig.whatsapp;
+    $("admAddr").value = shopConfig.address;
+    $("admHours").value = shopConfig.hours;
+    $("adminDlg").showModal();
+  }
+};
+$("admSave").onclick = () => {
+  shopConfig = {
+    whatsapp: $("admWa").value.trim(),
+    address: $("admAddr").value.trim(),
+    hours: $("admHours").value.trim()
+  };
+  save("shopConfig", shopConfig);
+  drawContact();
+  $("adminDlg").close();
+  toast("✅ تم حفظ إعدادات المتجر");
+};
+
+// التشغيل الأولي
+["q", "cat", "br", "rate", "sort", "max", "fav"].forEach(i => $(i).oninput = () => { items(); drawCart(); calcInstallment(); });
+items();
+cmp();
+drawCart();
+recommend();
+drawContact();
+</script>
+</body>
+</html>
